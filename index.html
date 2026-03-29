@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRINCE2® 7th Edition – Complete Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:     #1F3864;
+  --navy-mid: #2C4A80;
+  --gold:     #C9A93C;
+  --gold-lt:  #FFF8E1;
+  --cream:    #FAFAF7;
+  --ink:      #1A1A1A;
+  --muted:    #666;
+  --rule:     #E0E0E0;
+
+  --su-bg: #EBF4FD; --su-ac: #1565C0;
+  --dp-bg: #E8F0E8; --dp-ac: #2E7D32;
+  --ip-bg: #FFF8E1; --ip-ac: #E65100;
+  --cs-bg: #FCE8F0; --cs-ac: #880E4F;
+  --mp-bg: #F3E5F5; --mp-ac: #6A1B9A;
+  --sb-bg: #DFF5F0; --sb-ac: #004D40;
+  --cp-bg: #FBE9E6; --cp-ac: #BF360C;
+
+  --raci-a: #1A237E;
+  --raci-r: #1B5E20;
+  --raci-c: #4E342E;
+  --raci-i: #880E4F;
+
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'DM Mono', monospace;
+  --radius: 6px;
+  --shadow: 0 2px 12px rgba(31,56,100,.10);
+  --shadow-lg: 0 8px 40px rgba(31,56,100,.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* ── NAV ──────────────────────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--navy);
+  display: flex; align-items: center; gap: 0;
+  padding: 0 24px;
+  box-shadow: var(--shadow-lg);
+  overflow-x: auto;
+}
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: #fff;
+  white-space: nowrap;
+  padding: 14px 20px 14px 0;
+  border-right: 1px solid rgba(255,255,255,.18);
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+.nav-brand span { color: var(--gold); }
+nav a {
+  color: rgba(255,255,255,.75);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .4px;
+  padding: 14px 16px;
+  white-space: nowrap;
+  transition: color .2s, background .2s;
+  border-bottom: 2px solid transparent;
+}
+nav a:hover { color: #fff; background: rgba(255,255,255,.06); }
+nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ── HERO ─────────────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #2C4A80 60%, #1F3864 100%);
+  color: #fff;
+  padding: 64px 40px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,.018) 40px,
+    rgba(255,255,255,.018) 41px
+  );
+  pointer-events: none;
+}
+.hero-inner { max-width: 900px; position: relative; }
+.hero-tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 2px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 1.15;
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+.hero h1 em { font-style: italic; color: rgba(255,255,255,.7); }
+.hero p {
+  font-size: 15px;
+  color: rgba(255,255,255,.7);
+  max-width: 560px;
+  line-height: 1.7;
+}
+.hero-pills {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-top: 28px;
+}
+.pill {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.9);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 100px;
+  letter-spacing: .3px;
+}
+
+/* ── LAYOUT ──────────────────────────────────────────────────── */
+main { max-width: 1400px; margin: 0 auto; padding: 40px 24px 80px; }
+
+section { margin-bottom: 64px; scroll-margin-top: 56px; }
+
+.section-hdr {
+  display: flex; align-items: baseline; gap: 16px;
+  border-bottom: 2px solid var(--navy);
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+.section-hdr h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--navy);
+  font-weight: 400;
+}
+.section-hdr .count {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── TABLES ──────────────────────────────────────────────────── */
+.tbl-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12.5px;
+  background: #fff;
+}
+thead tr {
+  background: var(--navy);
+  color: #fff;
+}
+thead th {
+  padding: 10px 11px;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid rgba(255,255,255,.12);
+  text-align: center;
+}
+thead th.left { text-align: left; }
+tbody tr { border-bottom: 1px solid var(--rule); }
+tbody tr:last-child { border-bottom: none; }
+tbody td {
+  padding: 8px 11px;
+  vertical-align: top;
+  border: 1px solid var(--rule);
+  line-height: 1.5;
+}
+td.center { text-align: center; vertical-align: middle; }
+td.notes { font-size: 12px; color: #333; line-height: 1.55; }
+
+/* ── REPEATED COLUMN HEADER ROW (after each process banner) ─── */
+tr.col-hdr-repeat th {
+  background: #2C4070;
+  color: #fff;
+  padding: 7px 11px;
+  font-weight: 600;
+  font-size: 10.5px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid rgba(255,255,255,.15);
+  text-align: center;
+}
+tr.col-hdr-repeat th.left { text-align: left; }
+
+/* ── PROCESS SEPARATOR ROW ───────────────────────────────────── */
+tr.proc-sep td {
+  font-weight: 700;
+  font-size: 11.5px;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 7px 12px;
+  border: none;
+}
+
+/* ── RACI badges ────────────────────────────────────────────── */
+.raci {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 3px;
+  min-width: 28px;
+  text-align: center;
+}
+.raci-A { color: var(--raci-a); background: rgba(26,35,126,.09); }
+.raci-R { color: var(--raci-r); background: rgba(27,94,32,.09); }
+.raci-C { color: var(--raci-c); background: rgba(78,52,46,.08); }
+.raci-I { color: var(--raci-i); background: rgba(136,14,79,.08); }
+.raci-AR { color: var(--raci-a); background: rgba(26,35,126,.09); }
+.raci-none { color: #bbb; }
+
+/* ── PROCESS COLOURS ────────────────────────────────────────── */
+.bg-SU { background: var(--su-bg); }
+.bg-DP { background: var(--dp-bg); }
+.bg-IP { background: var(--ip-bg); }
+.bg-CS { background: var(--cs-bg); }
+.bg-MP { background: var(--mp-bg); }
+.bg-SB { background: var(--sb-bg); }
+.bg-CP { background: var(--cp-bg); }
+
+.proc-code {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  color: #fff;
+  padding: 3px 7px;
+  border-radius: 3px;
+  letter-spacing: .5px;
+}
+.proc-SU { background: var(--su-ac); }
+.proc-DP { background: var(--dp-ac); }
+.proc-IP { background: var(--ip-ac); }
+.proc-CS { background: var(--cs-ac); }
+.proc-MP { background: var(--mp-ac); }
+.proc-SB { background: var(--sb-ac); }
+.proc-CP { background: var(--cp-ac); }
+
+/* ── OVERVIEW CARDS ─────────────────────────────────────────── */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 4px;
+}
+.ov-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+}
+.ov-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.ov-card-hdr {
+  padding: 14px 18px 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.ov-card-hdr .code-badge {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.ov-card-hdr .proc-name {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.ov-card-body { padding: 0 18px 16px; }
+.ov-field { margin-bottom: 8px; }
+.ov-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.ov-val { font-size: 12.5px; color: #333; line-height: 1.5; }
+.ov-badge-new {
+  display: inline-block;
+  background: #E8F5E9;
+  color: #2E7D32;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 2px;
+  margin-top: 6px;
+}
+
+/* ── MP TYPE BADGE ──────────────────────────────────────────── */
+.type-baseline { color: var(--raci-a); font-weight: 700; font-size: 11px; background: rgba(26,35,126,.08); padding: 2px 7px; border-radius: 3px; }
+.type-record   { color: var(--sb-ac);  font-weight: 700; font-size: 11px; background: rgba(0,77,64,.08);   padding: 2px 7px; border-radius: 3px; }
+
+/* ── EXAM TRAPS ─────────────────────────────────────────────── */
+.trap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+.trap-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.trap-hdr {
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.cat-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.cat-RACI    { background: #E3F2FD; color: #1565C0; }
+.cat-Process { background: #FFF3E0; color: #E65100; }
+.cat-Product { background: #F3E5F5; color: #6A1B9A; }
+.cat-7th     { background: #E8F5E9; color: #2E7D32; }
+.trap-topic { font-weight: 700; font-size: 12.5px; }
+.trap-body { padding: 12px 16px; }
+.trap-q { font-size: 12px; color: #555; margin-bottom: 8px; font-style: italic; }
+.trap-wrong {
+  font-size: 12px;
+  color: #B71C1C;
+  background: #FFF5F5;
+  border-left: 3px solid #EF9A9A;
+  padding: 6px 10px;
+  border-radius: 0 3px 3px 0;
+  margin-bottom: 8px;
+}
+.trap-wrong::before { content: "✗  "; font-weight: 700; }
+.trap-right {
+  font-size: 12px;
+  color: #1B5E20;
+  background: #F1F8E9;
+  border-left: 3px solid #A5D6A7;
+  padding: 6px 10px;
+  border-radius: 0 3px 3px 0;
+}
+.trap-right::before { content: "✓  "; font-weight: 700; }
+
+/* ── RACI LEGEND ─────────────────────────────────────────────── */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 16px;
+  background: #fff;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  align-items: center;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend strong { font-family: var(--font-mono); }
+
+/* ── FOOTER ─────────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 32px;
+  font-size: 11.5px;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+}
+
+/* ── SCROLL ANIMATION ────────────────────────────────────────── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+.fade-in.visible { opacity: 1; transform: none; }
+
+@media (max-width: 768px) {
+  .hero { padding: 40px 20px; }
+  main  { padding: 24px 12px 60px; }
+  .overview-grid, .trap-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="topnav">
+  <span class="nav-brand">PRINCE2<span>®</span> 7th</span>
+  <a href="#overview"  class="active">Process Overview</a>
+  <a href="#activities">Activity Reference</a>
+  <a href="#mgmt-products">Management Products</a>
+  <a href="#exam-traps">Exam Traps</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Reference Guide</div>
+    <h1>PRINCE2® 7th Edition<br><em>Complete Process &amp; Activity Reference</em></h1>
+    <p>All 7 processes, 50+ activities, 16 management products, and key exam traps — based on <em>Managing Successful Projects with PRINCE2® 7th Edition</em> (PeopleCert, 2023).</p>
+    <div class="hero-pills">
+      <span class="pill">7 Processes</span>
+      <span class="pill">50+ Activities</span>
+      <span class="pill">Full RACI Matrix</span>
+      <span class="pill">16 Management Products</span>
+      <span class="pill">18 Exam Traps</span>
+      <span class="pill">3 New 7th Ed Approaches</span>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 1 – PROCESS OVERVIEW
+═══════════════════════════════════════════════════════════════ -->
+<section id="overview">
+  <div class="section-hdr">
+    <h2>Process Overview</h2>
+    <span class="count">7 processes</span>
+  </div>
+  <div class="overview-grid" id="overview-grid"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 2 – ACTIVITY REFERENCE
+═══════════════════════════════════════════════════════════════ -->
+<section id="activities">
+  <div class="section-hdr">
+    <h2>Activity Reference &amp; RACI</h2>
+    <span class="count">50 activities</span>
+  </div>
+  <div class="legend">
+    <span class="legend-item"><strong class="raci raci-A">A</strong> Accountable</span>
+    <span class="legend-item"><strong class="raci raci-R">R</strong> Responsible</span>
+    <span class="legend-item"><strong class="raci raci-C">C</strong> Consulted</span>
+    <span class="legend-item"><strong class="raci raci-I">I</strong> Informed</span>
+    <span class="legend-item"><strong class="raci raci-none">—</strong> Not involved</span>
+    <span style="margin-left:auto;font-size:11px;color:var(--muted)">Biz&nbsp;= Business Layer &nbsp;|&nbsp; Exec&nbsp;= Project Executive &nbsp;|&nbsp; SU&nbsp;= Senior User &nbsp;|&nbsp; SS&nbsp;= Senior Supplier &nbsp;|&nbsp; PM&nbsp;= Project Manager &nbsp;|&nbsp; TM&nbsp;= Team Manager &nbsp;|&nbsp; PA&nbsp;= Project Assurance &nbsp;|&nbsp; PS&nbsp;= Project Support</span>
+  </div>
+  <div class="tbl-wrap">
+    <table id="act-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Proc</th>
+          <th class="left">Activity</th>
+          <th class="left">Management Product(s)</th>
+          <th>Action</th>
+          <th>Biz</th><th>Exec</th><th>S.User</th><th>S.Supp</th>
+          <th>PM</th><th>TM</th><th>PA</th><th>PS</th>
+          <th class="left">Study Notes / 7th Ed Key Points</th>
+        </tr>
+      </thead>
+      <tbody id="act-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 3 – MANAGEMENT PRODUCTS
+═══════════════════════════════════════════════════════════════ -->
+<section id="mgmt-products">
+  <div class="section-hdr">
+    <h2>Management Products</h2>
+    <span class="count">16 products</span>
+  </div>
+  <div class="tbl-wrap">
+    <table id="mp-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th class="left">Management Product</th>
+          <th>Type</th>
+          <th>Created In</th>
+          <th class="left">Key Contents</th>
+          <th class="left">Owner / Accountable</th>
+          <th class="left">Exam Notes</th>
+        </tr>
+      </thead>
+      <tbody id="mp-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 4 – EXAM TRAPS
+═══════════════════════════════════════════════════════════════ -->
+<section id="exam-traps">
+  <div class="section-hdr">
+    <h2>Exam Traps &amp; Key Facts</h2>
+    <span class="count">18 traps</span>
+  </div>
+  <div class="trap-grid" id="trap-grid"></div>
+</section>
+
+</main>
+
+<footer>
+  PRINCE2® is a registered trademark of PeopleCert International Limited. &nbsp;·&nbsp;
+  Based on <em>Managing Successful Projects with PRINCE2® 7th Edition</em> (PeopleCert, 2023).
+</footer>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+
+const PROC_FULL = {
+  SU:"Starting Up a Project", DP:"Directing a Project",
+  IP:"Initiating a Project",  CS:"Controlling a Stage",
+  MP:"Managing Product Delivery", SB:"Managing a Stage Boundary",
+  CP:"Closing a Project"
+};
+
+const OVERVIEW = [
+  {code:"SU", purpose:"Ensure prerequisites for initiating a project are in place; avoid wasting effort on a non-viable project.", inputs:"Project mandate; corporate/programme strategy", outputs:"Project Brief; Outline Business Case; Initiation Stage Plan", trigger:"Project mandate from corporate/programme", triggers:"DP: Authorize initiation", change:"Co-creation of Brief & Business Case emphasised; Sustainability check added"},
+  {code:"DP", purpose:"Enable the project board to exercise overall control and make key decisions throughout the project.", inputs:"PID; Stage/Exception Plans; End Stage Reports; Exception Reports", outputs:"Authorisations; Direction; Closure notification", trigger:"SU: Request project initiation", triggers:"IP, CS, SB, CP (as appropriate)", change:"Explicit 'Give ongoing direction' activity; clearer R²/R³ roles"},
+  {code:"IP", purpose:"Establish firm foundations; agree how quality, risks, changes, communications & sustainability will be managed.", inputs:"Project Brief; Initiation Stage Plan", outputs:"PID; Project Plan; Business Case; All management approaches", trigger:"DP: Authorize initiation", triggers:"DP: Authorize the project", change:"Sustainability, Digital & Data, Commercial approaches now explicit (7 total)", isNew: true},
+  {code:"CS", purpose:"Assign work; monitor progress, risks & issues; take corrective action; report to the project board.", inputs:"Work Package descriptions; Stage Plan; registers", outputs:"Highlight Reports; Exception Reports; Completed Work Packages", trigger:"DP: Authorize a stage/exception plan", triggers:"MP (work packages); SB (end of stage); DP (exception)", change:"Stronger co-creation/collaboration with team managers emphasised"},
+  {code:"MP", purpose:"Control the link between project manager and team manager(s); ensure products are created and delivered to plan.", inputs:"Work Package description (from CS)", outputs:"Checkpoint Reports; Completed Work Package notification", trigger:"CS: Authorize a work package", triggers:"CS: Receive completed work package", change:"Team plan explicitly covers team health & wellbeing monitoring"},
+  {code:"SB", purpose:"Provide project board with information to review the stage and authorise the next stage or exception plan.", inputs:"End of stage situation; Project Plan; Business Case", outputs:"Next Stage Plan/Exception Plan; Updated Business Case; End Stage Report", trigger:"Approaching end of stage or exception situation", triggers:"DP: Authorize a stage or exception plan", change:"Benefits, sustainability and risks reviewed at every boundary"},
+  {code:"CP", purpose:"Provide a fixed point to confirm acceptance of project products and formally close the project.", inputs:"End-stage products; final Business Case; Lessons Log", outputs:"End Project Report; Lessons Report; Closure notification; Benefits Management Approach (post-project)", trigger:"DP direction / planned or premature closure trigger", triggers:"DP: Authorize project closure", change:"Premature closure now a distinct activity; team off-boarding highlighted"},
+];
+
+// proc, activity, mgmt_product, action, biz, exec, su, ss, pm, tm, pa, ps, notes
+const ACTIVITIES = [
+  ["SU","Appoint the project executive and project manager","—","Appoint","A/R","R","—","—","—","—","—","—","Business layer appoints the Executive & PM before any project work begins. EXAM TRAP: Business layer is accountable – not the Project Executive."],
+  ["SU","Assess previous lessons","Lessons Log","Create","C","A","C","C","R","—","—","I","Lessons Log MUST be created at the very start of SU. Mandatory from day 1."],
+  ["SU","Prepare the outline business case","Outline Business Case","Create","C","A/R","C","C","R","—","C","—","High-level only: reasons, options, selected option, expected benefits, sustainability impact. Co-creation with stakeholders encouraged (7th ed)."],
+  ["SU","Prepare the outline business case","Project Product Description","Create","C","A","C","C","R","—","C","—","Defines WHAT is to be delivered. Captures user quality expectations, acceptance criteria, acceptance methods. Refined in IP."],
+  ["SU","Appoint the project management team","Project Management Team structure","Create/Update","A","R","C","C","—","—","—","—","Full team designed including Project Assurance roles. Team managers may be identified."],
+  ["SU","Select the project approach","Project Approach","Create","A","C","C","C","R","C","C","—","HOW the business option will be delivered (e.g. bespoke, COTS, agile, waterfall, hybrid). Selected in SU; becomes part of the Project Brief."],
+  ["SU","Assemble the project brief","Project Brief","Create","A","C","C","C","R","—","C","—","Aggregates: Project Approach + Outline BC + Project Product Description + team structure. EXAM TRAP: Key input to DP 'Authorize initiation'."],
+  ["SU","Plan the initiation stage","Initiation Stage Plan","Create","A","C","C","C","R","C","C","—","The ONLY stage plan created in SU. Plans the IP process itself (cost, time, resources). Approved at DP 'Authorize initiation'."],
+  ["SU","Request project initiation","— (request/notification)","Trigger","A","C","C","C","R","—","C","—","Formal request from PM to project board. Triggers DP 'Authorize initiation'. First major decision gate."],
+  ["DP","Authorize initiation","Project Brief; Initiation Stage Plan; Outline BC","Approve","I","A/R","C","C","I","I","C","I","Go/no-go for initiation. Project board reviews Project Brief & Initiation Stage Plan. First major Project Board decision."],
+  ["DP","Authorize the project","PID; Project Plan; Business Case; all approaches","Approve","I","A/R","C","C","I","I","C","I","Full approval of the project. EXAM TRAP: Senior User owns benefits. Full Business Case (not outline) reviewed here."],
+  ["DP","Give ongoing direction","— (decisions, approvals, guidance)","Provide","C","A/R","R²","R³","—","—","C","—","Day-to-day board guidance. R¹=business, R²=user, R³=supplier direction. Avoids micromanagement."],
+  ["DP","Authorize a stage or exception plan","Next Stage Plan or Exception Plan; End Stage Report; Updated BC","Approve","I","A/R","C","C","I","I","C","I","Triggered at end of each stage or when tolerances forecast to be exceeded. Stage gate control."],
+  ["DP","Authorize project closure","End Project Report; Lessons Report; Handover; Closure notification","Approve","I","A/R","C","C","I","I","C","I","Final closure decision. Project board formally disbands. Benefits Management Approach transitions post-project."],
+  ["IP","Agree tailoring requirements","Tailoring decisions (in PID)","Create","—","A","C","C","R","C","C","I","FIRST IP activity. Determines how PRINCE2 will be applied: mandatory products, format, formality, reporting frequency."],
+  ["IP","Agree management approaches – Risk","Risk Management Approach","Create","—","A","C","C","R","C","C","I","Defines risk procedure, risk appetite, owner responsibilities, register format, probability/impact scales, early warning indicators."],
+  ["IP","Agree management approaches – Quality","Quality Management Approach","Create","—","A","C","C","R","C","C","I","Defines quality standards, responsibilities, control methods, register format, and acceptance criteria process."],
+  ["IP","Agree management approaches – Comms","Communications Management Approach","Create","—","A","C","C","R","C","C","I","Defines what flows where, to whom, how often, in what format. Covers internal and external stakeholders."],
+  ["IP","Agree management approaches – Change","Change Management Approach","Create","—","A","C","C","R","C","C","I","Defines issue/change control, change authority, change budget, configuration management. NEW standalone approach in 7th ed."],
+  ["IP","Agree management approaches – Commercial","Commercial Management Approach ★ NEW","Create","—","A","C","C","R","C","C","I","NEW in 7th edition. Defines supplier relationships, contracts, procurement strategy, commercial risks, supplier performance."],
+  ["IP","Agree management approaches – Sustainability","Sustainability Management Approach ★ NEW","Create","—","A","C","C","R","C","C","I","NEW in 7th edition. Defines ESG factor management, sustainability objectives, tracking throughout the project."],
+  ["IP","Agree management approaches – Digital & Data","Digital & Data Management Approach ★ NEW","Create","—","A","C","C","R","C","C","I","NEW in 7th edition. Defines digital tools, data governance, data security, and technology standards."],
+  ["IP","Establish project controls","Issue, Risk, Quality, Lessons, Product Registers + Daily Log","Create","—","A","C","C","R","C","C","R(setup)","All registers/logs set up here. Product Register (NEW term) tracks all planned products and their status."],
+  ["IP","Prepare the project plan","Project Plan","Create","—","A","C","C","R","C","C","C","Baseline plan using product-based planning: PBS → Product Descriptions → Product Flow Diagram → Activity network → Schedule."],
+  ["IP","Prepare the full business case","Business Case; Benefits Management Approach","Create","—","A","C","C","R","C","C","I","Refined from outline. EXAM TRAP: Senior User is accountable for benefits. Benefits Mgmt Approach defines HOW benefits will be measured post-project."],
+  ["IP","Assemble the PID","Project Initiation Documentation (PID)","Assemble","C","C","C","A","C","C","R","—","Aggregates ALL previous IP products. The 'contract' between PM and project board. EXAM TRAP: Not a single document – a collection."],
+  ["IP","Request project authorization","— (request/notification)","Trigger","—","A","C","C","R","I","C","—","Formal request from PM. Triggers DP 'Authorize the project'."],
+  ["CS","Authorize a work package","Work Package Description","Create/Issue","—","A","—","—","R","C","C","C","PM issues Work Package to team manager. TM agrees scope, tolerances, reporting requirements. KEY CS control document."],
+  ["CS","Evaluate work package status","Checkpoint Reports (received)","Review","—","A","—","—","R","C","C","C","PM uses Checkpoint Reports from team managers to monitor progress. Feeds into Highlight Reports."],
+  ["CS","Receive completed work package","Completed Work Package notification","Accept","—","A","—","—","A","R","I","—","Formal acceptance by PM. Products transferred to product register as completed."],
+  ["CS","Evaluate stage status","Highlight Report","Create/Issue","—","A","C","C","R","—","C","C","PM compiles Highlight Report for project board. Covers period progress, work packages, budget, risk/issue status, forecast."],
+  ["CS","Capture issues and risks","Issue Register; Risk Register","Update","—","A","—","—","R¹","R²","C","R(maint)","PM responsible at stage level (R¹), TM at team level (R²). Project Support maintains registers. Escalate if tolerance threatened."],
+  ["CS","Take corrective action","— (may update Daily Log/registers)","Action","—","A","C","C","A¹/R³","R⁴","—","—","EXAM TRAP: Only within tolerances. If tolerances FORECAST to be exceeded, create Exception Report and ESCALATE."],
+  ["CS","Escalate issues and risks","Exception Report","Create/Issue","—","A","C","C","R","I","I","—","EXAM TRAP: Only when stage/project tolerances are FORECAST to be exceeded – NOT when they are already exceeded."],
+  ["CS","Report highlights","Highlight Report","Create/Issue","—","A","C","C","R","—","C","—","Time-driven reporting to project board. Frequency defined in Communications Management Approach."],
+  ["MP","Accept a work package","Accepted Work Package","Accept","—","—","—","—","A","R","—","I","TM formally accepts from PM. Reviews scope, tolerances, reporting requirements. Creates team plan. TM accountability starts here."],
+  ["MP","Execute a work package","Specialist products; Team Plan","Execute","—","—","—","—","A","R","C","C","Specialist work by team. TM manages team plan, quality, risk responses. Team health & wellbeing monitored (7th ed addition)."],
+  ["MP","Evaluate a work package","Checkpoint Reports","Create/Issue","—","—","—","—","A","R","C","C","TM reports progress via Checkpoint Reports. Frequency agreed in Work Package. Feeds CS 'Evaluate work package status'."],
+  ["MP","Notify work package completion","Work Package completion notification","Notify","—","—","—","—","A","R","C","I","TM notifies PM all products complete and quality-approved. Triggers CS 'Receive completed work package'. Formal handoff."],
+  ["SB","Prepare the next stage plan","Next Stage Plan","Create","—","A","C","C","R","C","C","C","Detailed plan for upcoming stage using product-based planning. Includes stage-level risk assessment. Approved at DP."],
+  ["SB","Prepare the exception plan (if required)","Exception Plan","Create","—","A","C","C","R","C","C","C","Created ONLY when stage/project tolerance is forecast to be exceeded. Replaces remainder of current Stage Plan."],
+  ["SB","Update the project plan","Project Plan (updated)","Update","—","A","C","C","R","C","C","C","Updated at every stage boundary to reflect actuals and revised forecasts."],
+  ["SB","Update the business case","Business Case (updated)","Update","—","A","C","C","R","C","C","C","EXAM TRAP: Updated at every stage boundary. Confirms continued viability. Includes costs, benefits, risks, sustainability."],
+  ["SB","Evaluate the stage","End Stage Report","Create","—","A","C","C","R","C","C","C","Assessment of stage performance vs plan. Reviewed by project board – NOT approved."],
+  ["SB","Request the next stage","— (request/notification)","Trigger","—","A","C","C","R","I","C","I","Formal request from PM. Triggers DP 'Authorize a stage or exception plan'."],
+  ["CP","Prepare planned closure","End Project Report","Create","—","A","C","C","R","C","C","C","Reviews overall project performance vs PID baseline. Input to DP 'Authorize project closure'."],
+  ["CP","Prepare premature closure ★ NEW","End Project Report (premature)","Create","—","A","C","C","R","C","C","C","NEW distinct activity in 7th edition. Created when project stopped before completion. Covers partial products, outstanding work, lessons."],
+  ["CP","Confirm project acceptance","Product handover/acceptance confirmation","Handover","I","A","C","C","R","I","I","I","Senior User accepts products on behalf of user community. Can occur earlier (at stage boundaries) for ready products."],
+  ["CP","Evaluate the project","Lessons Report","Create","—","A","C","C","R","C","C","C","Consolidates lessons from Lessons Log. Sent to corporate/programme for organisational learning. NOT the same as End Project Report."],
+  ["CP","Request project closure","— (request/notification)","Trigger","I","A","C","C","R","I","C","I","Formal request from PM. Triggers DP 'Authorize project closure'."],
+];
+
+const MP_DATA = [
+  [1,"Benefits Management Approach","Baseline","IP","How/when/by whom benefits will be measured; tolerances; post-project responsibilities","Senior User (accountable)","Passes to operational management at closure. Updated at each SB."],
+  [2,"Business Case","Baseline","SU → IP","Reasons; options; expected benefits; dis-benefits; timescale; costs; investment appraisal; major risks; sustainability impact","Project Executive (overall); Senior User (benefits)","EXAM TRAP: Senior User owns benefits. Updated every stage boundary."],
+  [3,"Change Management Approach","Baseline","IP","Issue/change control procedure; change authority; change budget; configuration management","Project Manager","NEW standalone approach in 7th ed. Previously part of PID introduction."],
+  [4,"Commercial Management Approach ★","Baseline","IP","Procurement strategy; supplier management; contract management; commercial risks","Project Manager / Senior Supplier","NEW in 7th edition."],
+  [5,"Communications Management Approach","Baseline","IP","Information flows; stakeholder communication needs; frequency; format; internal & external","Project Manager","Drives Highlight Report frequency and format."],
+  [6,"Digital & Data Management Approach ★","Baseline","IP","Digital tools; data governance; data security; technology standards","Project Manager","NEW in 7th edition."],
+  [7,"End Project Report","Record","CP","Project performance vs PID; products delivered; lessons; outstanding issues/risks","Project Manager (creates); Project Board (reviews)","Reviewed – not formally approved – by project board."],
+  [8,"End Stage Report","Record","SB","Stage performance vs Stage Plan; quality results; issues/risks; lessons; team performance","Project Manager (creates); Project Board (reviews)","Reviewed only – not approved. Distinct from Next Stage Plan approval."],
+  [9,"Exception Report","Record","CS","Nature of exception; options; impact on BC/Plan; PM recommendation","Project Manager (creates); Project Board (reviews/decides)","EXAM TRAP: Created only when tolerances FORECAST to be exceeded, not after."],
+  [10,"Highlight Report","Record","CS","Period progress; work package status; budget; issues/risks; next period plan","Project Manager (creates); Project Board (receives)","Time-driven (frequency per Communications Management Approach). NOT event-driven."],
+  [11,"Lessons Report","Record","CP","Lessons from Lessons Log; process improvements; what worked; what to change","Project Manager (creates); Corporate/programme (receives)","Separate from End Project Report. Supports org learning."],
+  [12,"Project Brief","Baseline","SU","Outline BC + Project Approach + Project Product Description + team structure","Project Manager (assembles); Business layer (approves)","EXAM TRAP: Key input to DP 'Authorize initiation'. Replaced by PID after initiation."],
+  [13,"Project Initiation Documentation (PID)","Baseline","IP","All management approaches + Project Plan + Business Case + team structure + tailoring","Project Manager (assembles); Project Board (approves)","'Contract' between PM and board. EXAM TRAP: Not a single document – a collection."],
+  [14,"Project Log (Registers & Logs)","Record","IP","Issue, Risk, Quality, Lessons, Product Registers + Daily Log","Project Manager; Project Support (maintains)","Can be integrated or standalone. Maintained continuously throughout."],
+  [15,"Project Product Description","Baseline","SU → IP","Purpose; major products; acceptance criteria; acceptance methods; quality tolerances","Project Manager (creates); Senior User (acceptance criteria)","Defines WHAT is delivered. Separate from individual Product Descriptions."],
+  [16,"Work Package Description","Record","CS","Work scope; product descriptions; techniques; constraints; tolerances; reporting; approval","Project Manager (creates); Team Manager (accepts)","Basis for TM team plan. Formality varies – can be verbal for internal teams."],
+];
+
+const EXAM_DATA = [
+  {cat:"RACI",   topic:"Project Appointment",    q:"Who appoints the Project Executive?",                           wrong:"Students say 'Project Executive appoints themselves'",                                 right:"The BUSINESS LAYER (corporate/programme) is accountable for appointing both the Project Executive AND the Project Manager."},
+  {cat:"RACI",   topic:"Benefits Ownership",     q:"Who owns benefits?",                                            wrong:"Students assign benefits ownership to the PM or Project Executive",                    right:"SENIOR USER is accountable for benefits realisation. PM and Exec support, but ownership is with Senior User."},
+  {cat:"Process",topic:"Exception Report Timing",q:"When is an Exception Report raised?",                          wrong:"Students create Exception Report when tolerances ARE exceeded",                          right:"Exception Report is created when tolerances are FORECAST to be exceeded (not yet exceeded). Early warning mechanism."},
+  {cat:"Process",topic:"Project Brief vs PID",   q:"What triggers DP 'Authorize initiation'?",                     wrong:"Students confuse the PID with the Project Brief",                                       right:"The PROJECT BRIEF (not PID) is the key input to DP 'Authorize initiation'. PID is input to 'Authorize the project'."},
+  {cat:"Process",topic:"Corrective Action",      q:"When does CS 'Take corrective action' apply?",                  wrong:"Students escalate everything to the project board",                                    right:"Corrective action (CS) is for issues/risks WITHIN tolerance. Only ESCALATE when tolerances are FORECAST to be breached."},
+  {cat:"Product",topic:"PID is a Collection",    q:"Is the PID a single document?",                                 wrong:"Students treat PID as one document",                                                   right:"PID is a COLLECTION of management products: approaches, plans, team structure, tailoring. Not a single document."},
+  {cat:"Product",topic:"Lessons Log Creation",   q:"When is the Lessons Log first created?",                        wrong:"Students think it starts at IP or later",                                               right:"Lessons Log is created in SU (assess previous lessons). MANDATORY from day 1."},
+  {cat:"Process",topic:"Stage Plans in SU",      q:"Are all stage plans created in SU?",                            wrong:"Students confuse initiation stage plan with all stage plans",                           right:"Only the INITIATION STAGE PLAN is created in SU. Subsequent Stage Plans are created in SB (Managing a Stage Boundary)."},
+  {cat:"7th Ed", topic:"Number of Approaches",   q:"How many management approaches in PRINCE2 7?",                  wrong:"Students list 4 (risk, quality, comms, change)",                                       right:"SEVEN management approaches: Risk, Quality, Communications, Change, Commercial (NEW), Sustainability (NEW), Digital & Data (NEW)."},
+  {cat:"7th Ed", topic:"Sustainability Scope",   q:"Where does sustainability feature?",                            wrong:"Students think sustainability is only in the Business Case",                            right:"Sustainability features across: Business Case, Sustainability Management Approach (standalone), Work Package descriptions, SB updates, CP evaluation."},
+  {cat:"7th Ed", topic:"Co-creation Principle",  q:"Is co-creation a new PRINCE2 7th ed principle?",               wrong:"Students treat it as a separate new principle",                                        right:"Co-creation is a strong THEME in 7th ed but there are still 7 principles unchanged from 6th ed."},
+  {cat:"7th Ed", topic:"Premature Closure",      q:"Is premature closure a new standalone activity?",               wrong:"Students think it was always a standalone activity",                                   right:"7th ed makes Prepare premature closure a DISTINCT activity in CP, separate from planned closure."},
+  {cat:"Process",topic:"Authorize the Project",  q:"What does the board review at 'Authorize the project'?",        wrong:"Students forget all management approaches",                                            right:"Project board reviews: FULL Business Case (not outline), Project Plan, PID, AND all 7 management approaches."},
+  {cat:"Process",topic:"End Stage Report",       q:"Is the End Stage Report approved?",                             wrong:"Students say project board approves End Stage Report",                                 right:"End Stage Report is REVIEWED only (not formally approved). The Next Stage Plan IS approved."},
+  {cat:"RACI",   topic:"Work Package Acceptance",q:"Who accepts a work package?",                                   wrong:"Students say project manager accepts",                                                 right:"The TEAM MANAGER accepts the work package (MP process). PM issues it; TM accepts it."},
+  {cat:"Process",topic:"Highlight Report Cadence",q:"What drives Highlight Report frequency?",                      wrong:"Students guess weekly or monthly",                                                     right:"Frequency is defined in the COMMUNICATIONS MANAGEMENT APPROACH for each project. Not a PRINCE2 default."},
+  {cat:"7th Ed", topic:"Product Register",       q:"What replaced Configuration Item Records?",                     wrong:"Students still reference Configuration Item Records",                                  right:"7th ed uses PRODUCT REGISTER (tracks all products and their status). Configuration Item Records is 6th ed terminology."},
+  {cat:"RACI",   topic:"Project Assurance",      q:"Can Project Assurance be delegated to the PM?",                 wrong:"Students assign assurance to the PM",                                                  right:"Project Assurance CANNOT be delegated to the PM – conflict of interest. It is a project board responsibility."},
+];
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+
+function raciHtml(val) {
+  if (!val || val === "—") return `<span class="raci raci-none">—</span>`;
+  const cls = val.startsWith("A/R") ? "raci-AR" : val.startsWith("A") ? "raci-A" : val.startsWith("R") ? "raci-R" : val === "C" ? "raci-C" : val === "I" ? "raci-I" : "raci-none";
+  return `<span class="raci ${cls}">${val}</span>`;
+}
+
+// Overview cards
+const ovGrid = document.getElementById('overview-grid');
+OVERVIEW.forEach(o => {
+  ovGrid.innerHTML += `
+  <div class="ov-card fade-in">
+    <div class="ov-card-hdr" style="background:var(--${o.code.toLowerCase()}-bg)">
+      <span class="code-badge proc-${o.code}">${o.code}</span>
+      <span class="proc-name" style="color:var(--${o.code.toLowerCase()}-ac)">${PROC_FULL[o.code]}</span>
+    </div>
+    <div class="ov-card-body">
+      <div class="ov-field"><div class="ov-label">Purpose</div><div class="ov-val">${o.purpose}</div></div>
+      <div class="ov-field"><div class="ov-label">Key Inputs</div><div class="ov-val">${o.inputs}</div></div>
+      <div class="ov-field"><div class="ov-label">Key Outputs</div><div class="ov-val">${o.outputs}</div></div>
+      <div class="ov-field"><div class="ov-label">Triggered By</div><div class="ov-val">${o.trigger}</div></div>
+      <div class="ov-field"><div class="ov-label">Triggers</div><div class="ov-val">${o.triggers}</div></div>
+      <div class="ov-field"><div class="ov-label">7th Ed Change</div><div class="ov-val">${o.change}${o.isNew ? '<br><span class="ov-badge-new">New in 7th ed</span>' : ''}</div></div>
+    </div>
+  </div>`;
+});
+
+// Activities table
+const COL_HDR = `<tr class="col-hdr-repeat">
+  <th>#</th><th>Proc</th>
+  <th class="left">Activity</th>
+  <th class="left">Management Product(s)</th>
+  <th>Action</th>
+  <th>Biz</th><th>Exec</th><th>S.User</th><th>S.Supp</th>
+  <th>PM</th><th>TM</th><th>PA</th><th>PS</th>
+  <th class="left">Study Notes / 7th Ed Key Points</th>
+</tr>`;
+
+const actTbody = document.getElementById('act-tbody');
+let prevProc = null;
+ACTIVITIES.forEach((row, idx) => {
+  const [proc, act, prod, action, biz, exec, su, ss, pm, tm, pa, ps, notes] = row;
+  if (proc !== prevProc) {
+    actTbody.innerHTML += `<tr class="proc-sep"><td colspan="14" style="background:var(--${proc.toLowerCase()}-ac)"><span class="proc-code proc-${proc}">${proc}</span> &nbsp; ${PROC_FULL[proc]}</td></tr>`;
+    actTbody.innerHTML += COL_HDR;
+    prevProc = proc;
+  }
+  actTbody.innerHTML += `
+  <tr class="bg-${proc}">
+    <td class="center" style="font-size:11px;color:#888">${idx+1}</td>
+    <td class="center"><span class="proc-code proc-${proc}">${proc}</span></td>
+    <td><strong style="font-size:12.5px">${act}</strong></td>
+    <td style="font-size:12px;font-style:italic;color:#444">${prod}</td>
+    <td class="center" style="font-size:12px">${action}</td>
+    <td class="center">${raciHtml(biz)}</td>
+    <td class="center">${raciHtml(exec)}</td>
+    <td class="center">${raciHtml(su)}</td>
+    <td class="center">${raciHtml(ss)}</td>
+    <td class="center">${raciHtml(pm)}</td>
+    <td class="center">${raciHtml(tm)}</td>
+    <td class="center">${raciHtml(pa)}</td>
+    <td class="center">${raciHtml(ps)}</td>
+    <td class="notes">${notes}</td>
+  </tr>`;
+});
+
+// Management products
+const mpTbody = document.getElementById('mp-tbody');
+MP_DATA.forEach((row, idx) => {
+  const [num, name, type, created, contents, owner, notes] = row;
+  const bg = idx % 2 === 0 ? '#F7FAFF' : '#fff';
+  mpTbody.innerHTML += `
+  <tr style="background:${bg}">
+    <td class="center" style="font-size:11px;color:#888">${num}</td>
+    <td><strong>${name}</strong></td>
+    <td class="center"><span class="type-${type.toLowerCase()}">${type}</span></td>
+    <td class="center" style="font-size:12px">${created}</td>
+    <td style="font-size:12px">${contents}</td>
+    <td style="font-size:12px">${owner}</td>
+    <td class="notes">${notes}</td>
+  </tr>`;
+});
+
+// Exam traps
+const trapGrid = document.getElementById('trap-grid');
+EXAM_DATA.forEach(e => {
+  const catKey = e.cat.replace(' ','');
+  trapGrid.innerHTML += `
+  <div class="trap-card fade-in">
+    <div class="trap-hdr">
+      <span class="cat-badge cat-${catKey}">${e.cat}</span>
+      <span class="trap-topic">${e.topic}</span>
+    </div>
+    <div class="trap-body">
+      <div class="trap-q">${e.q}</div>
+      <div class="trap-wrong">${e.wrong}</div>
+      <div class="trap-right">${e.right}</div>
+    </div>
+  </div>`;
+});
+
+// ── NAV ACTIVE STATE ──────────────────────────────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navLinks  = document.querySelectorAll('nav a');
+const observer  = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+
+// ── FADE IN ────────────────────────────────────────────────────────────────────
+const fadeObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => fadeObs.observe(el));
+</script>
+</body>
+</html>
