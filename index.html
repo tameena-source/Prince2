@@ -437,6 +437,8 @@ footer {
   <a href="#activities">Activity Reference</a>
   <a href="#mgmt-products">Management Products</a>
   <a href="#exam-traps">Exam Traps</a>
+  <a href="#pa-detail">Project Assurance</a>
+  <a href="#registers">Registers & Logs</a>
 </nav>
 
 <!-- HERO -->
@@ -540,6 +542,28 @@ footer {
   <div class="trap-grid" id="trap-grid"></div>
 </section>
 
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 5 – PROJECT ASSURANCE IN DETAIL
+═══════════════════════════════════════════════════════════════ -->
+<section id="pa-detail">
+  <div class="section-hdr">
+    <h2>Project Assurance – Role in Detail</h2>
+    <span class="count">7th ed</span>
+  </div>
+  <div id="pa-content"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SECTION 6 – REGISTERS & LOGS
+═══════════════════════════════════════════════════════════════ -->
+<section id="registers">
+  <div class="section-hdr">
+    <h2>Registers &amp; Logs – Required Fields &amp; Sample Entries</h2>
+    <span class="count">6 components of the Project Log</span>
+  </div>
+  <div id="registers-content"></div>
+</section>
+
 </main>
 
 <footer>
@@ -570,55 +594,55 @@ const OVERVIEW = [
 // proc, activity, mgmt_product, action, biz, exec, su, ss, pm, tm, pa, ps, notes
 const ACTIVITIES = [
   ["SU","Appoint the project executive and project manager","—","Appoint","A/R","R","—","—","—","—","—","—","Business layer appoints the Executive & PM before any project work begins. EXAM TRAP: Business layer is accountable – not the Project Executive."],
-  ["SU","Assess previous lessons","Lessons Log","Create","C","A","C","C","R","—","—","I","Lessons Log MUST be created at the very start of SU. Mandatory from day 1."],
-  ["SU","Prepare the outline business case","Outline Business Case","Create","C","A/R","C","C","R","—","C","—","High-level only: reasons, options, selected option, expected benefits, sustainability impact. Co-creation with stakeholders encouraged (7th ed)."],
-  ["SU","Prepare the outline business case","Project Product Description","Create","C","A","C","C","R","—","C","—","Defines WHAT is to be delivered. Captures user quality expectations, acceptance criteria, acceptance methods. Refined in IP."],
-  ["SU","Appoint the project management team","Project Management Team structure","Create/Update","A","R","C","C","—","—","—","—","Full team designed including Project Assurance roles. Team managers may be identified."],
-  ["SU","Select the project approach","Project Approach","Create","A","C","C","C","R","C","C","—","HOW the business option will be delivered (e.g. bespoke, COTS, agile, waterfall, hybrid). Selected in SU; becomes part of the Project Brief."],
-  ["SU","Assemble the project brief","Project Brief","Create","A","C","C","C","R","—","C","—","Aggregates: Project Approach + Outline BC + Project Product Description + team structure. EXAM TRAP: Key input to DP 'Authorize initiation'."],
-  ["SU","Plan the initiation stage","Initiation Stage Plan","Create","A","C","C","C","R","C","C","—","The ONLY stage plan created in SU. Plans the IP process itself (cost, time, resources). Approved at DP 'Authorize initiation'."],
+  ["SU","Assess previous lessons","Lessons Log","Create","C","A","—","—","R","—","—","I","Lessons Log MUST be created at the very start of SU. PA not yet formally involved. Mandatory from day 1."],
+  ["SU","Prepare the outline business case","Outline Business Case","Create","C","A/R","—","—","R","—","C","—","High-level only: reasons, options, selected option, expected benefits, sustainability impact. PA consulted if/when appointed. Co-creation with stakeholders encouraged (7th ed)."],
+  ["SU","Prepare the outline business case","Project Product Description","Create","C","A","—","—","R","—","C","—","Defines WHAT is to be delivered. Captures user quality expectations, acceptance criteria, acceptance methods. Refined in IP. PA consulted if/when appointed."],
+  ["SU","Appoint the project management team","Project Management Team structure","Create/Update","A","R","—","—","—","—","—","—","Full team designed including Project Assurance roles. SU/SS only involved if already appointed. TMs consulted if identified."],
+  ["SU","Select the project approach","Project Approach","Create","A","C","C","C","R","C","C","—","HOW the business option will be delivered (e.g. bespoke, COTS, agile, waterfall, hybrid). TM consulted if identified. Selected in SU; becomes part of the Project Brief."],
+  ["SU","Assemble the project brief","Project Brief","Create","A","C","C","C","R","—","C","—","Aggregates: Project Approach + Outline BC + Project Product Description + team structure. EXAM TRAP: Key input to DP 'Authorize initiation'. PA consulted."],
+  ["SU","Plan the initiation stage","Initiation Stage Plan","Create","A","C","C","C","R","I","C","—","The ONLY stage plan created in SU. Plans the IP process itself (cost, time, resources). TM informed if identified and involved in initiation stage. Approved at DP."],
   ["SU","Request project initiation","— (request/notification)","Trigger","A","C","C","C","R","—","C","—","Formal request from PM to project board. Triggers DP 'Authorize initiation'. First major decision gate."],
-  ["DP","Authorize initiation","Project Brief; Initiation Stage Plan; Outline BC","Approve","I","A/R","C","C","I","I","C","I","Go/no-go for initiation. Project board reviews Project Brief & Initiation Stage Plan. First major Project Board decision."],
-  ["DP","Authorize the project","PID; Project Plan; Business Case; all approaches","Approve","I","A/R","C","C","I","I","C","I","Full approval of the project. EXAM TRAP: Senior User owns benefits. Full Business Case (not outline) reviewed here."],
-  ["DP","Give ongoing direction","— (decisions, approvals, guidance)","Provide","C","A/R","R²","R³","—","—","C","—","Day-to-day board guidance. R¹=business, R²=user, R³=supplier direction. Avoids micromanagement."],
-  ["DP","Authorize a stage or exception plan","Next Stage Plan or Exception Plan; End Stage Report; Updated BC","Approve","I","A/R","C","C","I","I","C","I","Triggered at end of each stage or when tolerances forecast to be exceeded. Stage gate control."],
-  ["DP","Authorize project closure","End Project Report; Lessons Report; Handover; Closure notification","Approve","I","A/R","C","C","I","I","C","I","Final closure decision. Project board formally disbands. Benefits Management Approach transitions post-project."],
-  ["IP","Agree tailoring requirements","Tailoring decisions (in PID)","Create","—","A","C","C","R","C","C","I","FIRST IP activity. Determines how PRINCE2 will be applied: mandatory products, format, formality, reporting frequency."],
-  ["IP","Agree management approaches – Risk","Risk Management Approach","Create","—","A","C","C","R","C","C","I","Defines risk procedure, risk appetite, owner responsibilities, register format, probability/impact scales, early warning indicators."],
-  ["IP","Agree management approaches – Quality","Quality Management Approach","Create","—","A","C","C","R","C","C","I","Defines quality standards, responsibilities, control methods, register format, and acceptance criteria process."],
-  ["IP","Agree management approaches – Comms","Communications Management Approach","Create","—","A","C","C","R","C","C","I","Defines what flows where, to whom, how often, in what format. Covers internal and external stakeholders."],
-  ["IP","Agree management approaches – Change","Change Management Approach","Create","—","A","C","C","R","C","C","I","Defines issue/change control, change authority, change budget, configuration management. NEW standalone approach in 7th ed."],
-  ["IP","Agree management approaches – Commercial","Commercial Management Approach ★ NEW","Create","—","A","C","C","R","C","C","I","NEW in 7th edition. Defines supplier relationships, contracts, procurement strategy, commercial risks, supplier performance."],
-  ["IP","Agree management approaches – Sustainability","Sustainability Management Approach ★ NEW","Create","—","A","C","C","R","C","C","I","NEW in 7th edition. Defines ESG factor management, sustainability objectives, tracking throughout the project."],
-  ["IP","Agree management approaches – Digital & Data","Digital & Data Management Approach ★ NEW","Create","—","A","C","C","R","C","C","I","NEW in 7th edition. Defines digital tools, data governance, data security, and technology standards."],
-  ["IP","Establish project controls","Issue, Risk, Quality, Lessons, Product Registers + Daily Log","Create","—","A","C","C","R","C","C","R(setup)","All registers/logs set up here. Product Register (NEW term) tracks all planned products and their status."],
-  ["IP","Prepare the project plan","Project Plan","Create","—","A","C","C","R","C","C","C","Baseline plan using product-based planning: PBS → Product Descriptions → Product Flow Diagram → Activity network → Schedule."],
-  ["IP","Prepare the full business case","Business Case; Benefits Management Approach","Create","—","A","C","C","R","C","C","I","Refined from outline. EXAM TRAP: Senior User is accountable for benefits. Benefits Mgmt Approach defines HOW benefits will be measured post-project."],
-  ["IP","Assemble the PID","Project Initiation Documentation (PID)","Assemble","C","C","C","A","C","C","R","—","Aggregates ALL previous IP products. The 'contract' between PM and project board. EXAM TRAP: Not a single document – a collection."],
-  ["IP","Request project authorization","— (request/notification)","Trigger","—","A","C","C","R","I","C","—","Formal request from PM. Triggers DP 'Authorize the project'."],
-  ["CS","Authorize a work package","Work Package Description","Create/Issue","—","A","—","—","R","C","C","C","PM issues Work Package to team manager. TM agrees scope, tolerances, reporting requirements. KEY CS control document."],
-  ["CS","Evaluate work package status","Checkpoint Reports (received)","Review","—","A","—","—","R","C","C","C","PM uses Checkpoint Reports from team managers to monitor progress. Feeds into Highlight Reports."],
-  ["CS","Receive completed work package","Completed Work Package notification","Accept","—","A","—","—","A","R","I","—","Formal acceptance by PM. Products transferred to product register as completed."],
-  ["CS","Evaluate stage status","Highlight Report","Create/Issue","—","A","C","C","R","—","C","C","PM compiles Highlight Report for project board. Covers period progress, work packages, budget, risk/issue status, forecast."],
-  ["CS","Capture issues and risks","Issue Register; Risk Register","Update","—","A","—","—","R¹","R²","C","R(maint)","PM responsible at stage level (R¹), TM at team level (R²). Project Support maintains registers. Escalate if tolerance threatened."],
-  ["CS","Take corrective action","— (may update Daily Log/registers)","Action","—","A","C","C","A¹/R³","R⁴","—","—","EXAM TRAP: Only within tolerances. If tolerances FORECAST to be exceeded, create Exception Report and ESCALATE."],
-  ["CS","Escalate issues and risks","Exception Report","Create/Issue","—","A","C","C","R","I","I","—","EXAM TRAP: Only when stage/project tolerances are FORECAST to be exceeded – NOT when they are already exceeded."],
-  ["CS","Report highlights","Highlight Report","Create/Issue","—","A","C","C","R","—","C","—","Time-driven reporting to project board. Frequency defined in Communications Management Approach."],
-  ["MP","Accept a work package","Accepted Work Package","Accept","—","—","—","—","A","R","—","I","TM formally accepts from PM. Reviews scope, tolerances, reporting requirements. Creates team plan. TM accountability starts here."],
-  ["MP","Execute a work package","Specialist products; Team Plan","Execute","—","—","—","—","A","R","C","C","Specialist work by team. TM manages team plan, quality, risk responses. Team health & wellbeing monitored (7th ed addition)."],
-  ["MP","Evaluate a work package","Checkpoint Reports","Create/Issue","—","—","—","—","A","R","C","C","TM reports progress via Checkpoint Reports. Frequency agreed in Work Package. Feeds CS 'Evaluate work package status'."],
-  ["MP","Notify work package completion","Work Package completion notification","Notify","—","—","—","—","A","R","C","I","TM notifies PM all products complete and quality-approved. Triggers CS 'Receive completed work package'. Formal handoff."],
-  ["SB","Prepare the next stage plan","Next Stage Plan","Create","—","A","C","C","R","C","C","C","Detailed plan for upcoming stage using product-based planning. Includes stage-level risk assessment. Approved at DP."],
-  ["SB","Prepare the exception plan (if required)","Exception Plan","Create","—","A","C","C","R","C","C","C","Created ONLY when stage/project tolerance is forecast to be exceeded. Replaces remainder of current Stage Plan."],
-  ["SB","Update the project plan","Project Plan (updated)","Update","—","A","C","C","R","C","C","C","Updated at every stage boundary to reflect actuals and revised forecasts."],
-  ["SB","Update the business case","Business Case (updated)","Update","—","A","C","C","R","C","C","C","EXAM TRAP: Updated at every stage boundary. Confirms continued viability. Includes costs, benefits, risks, sustainability."],
-  ["SB","Evaluate the stage","End Stage Report","Create","—","A","C","C","R","C","C","C","Assessment of stage performance vs plan. Reviewed by project board – NOT approved."],
-  ["SB","Request the next stage","— (request/notification)","Trigger","—","A","C","C","R","I","C","I","Formal request from PM. Triggers DP 'Authorize a stage or exception plan'."],
-  ["CP","Prepare planned closure","End Project Report","Create","—","A","C","C","R","C","C","C","Reviews overall project performance vs PID baseline. Input to DP 'Authorize project closure'."],
-  ["CP","Prepare premature closure ★ NEW","End Project Report (premature)","Create","—","A","C","C","R","C","C","C","NEW distinct activity in 7th edition. Created when project stopped before completion. Covers partial products, outstanding work, lessons."],
-  ["CP","Confirm project acceptance","Product handover/acceptance confirmation","Handover","I","A","C","C","R","I","I","I","Senior User accepts products on behalf of user community. Can occur earlier (at stage boundaries) for ready products."],
-  ["CP","Evaluate the project","Lessons Report","Create","—","A","C","C","R","C","C","C","Consolidates lessons from Lessons Log. Sent to corporate/programme for organisational learning. NOT the same as End Project Report."],
-  ["CP","Request project closure","— (request/notification)","Trigger","I","A","C","C","R","I","C","I","Formal request from PM. Triggers DP 'Authorize project closure'."],
+  ["DP","Authorize initiation","Project Brief; Initiation Stage Plan; Outline BC","Approve","I","A/R","C","C","I","I","C","I","Go/no-go for initiation. PA may be instructed to review initiation stage plan and confirm it is viable. Project board remains accountable even if PA tasks are delegated."],
+  ["DP","Authorize the project","PID; Project Plan; Business Case; all approaches","Approve","I","A/R","R²","R³","C/I","I","C","I","Full approval of the project. SU=R² (user direction), SS=R³ (supplier direction). PA consults on whether PID meets corporate needs. EXAM TRAP: Senior User owns benefits."],
+  ["DP","Give ongoing direction","— (decisions, approvals, guidance)","Provide","C","A/R","R²","R³","—","—","C","—","Day-to-day board guidance throughout the project. R¹=business, R²=user, R³=supplier direction. PA supports board with reviewing and assessing. Avoids micromanagement."],
+  ["DP","Authorize a stage or exception plan","Next Stage Plan or Exception Plan; End Stage Report; Updated BC","Approve","I","A/R","C","C","I","I","C","I","PA may be asked to inspect End Stage Report and next Stage Plan before board approves. Board delegates reviewing actions to PA but retains accountability."],
+  ["DP","Authorize project closure","End Project Report; Lessons Report; Handover; Closure notification","Approve","I","A/R","C","C","I","I","C","I","PA may be instructed to inspect End Project Report. Final closure decision. Project board formally disbands. Benefits Management Approach transitions post-project."],
+  ["IP","Agree tailoring requirements","Tailoring decisions (in PID)","Create","—","A","C","C","R","C","C","I","FIRST IP activity. PA consulted to check proposed tailoring will meet corporate/programme needs. Determines mandatory products, format, formality, reporting frequency."],
+  ["IP","Agree management approaches – Risk","Risk Management Approach","Create","—","A","C","C","R","C","C","I","PA consulted to check proposed approach meets needs of the project board and corporate standards. Defines risk procedure, risk appetite, owner responsibilities, register format."],
+  ["IP","Agree management approaches – Quality","Quality Management Approach","Create","—","A","C","C","R","C","C","I","PA consulted to check quality approach meets project board needs. Defines quality standards, responsibilities, control methods, register format, acceptance criteria process."],
+  ["IP","Agree management approaches – Comms","Communications Management Approach","Create","—","A","C","C","R","C","C","I","PA consulted to confirm approach meets project board communication needs. Defines what flows where, to whom, how often, in what format."],
+  ["IP","Agree management approaches – Change","Change Management Approach","Create","—","A","C","C","R","C","C","I","PA consulted to check approach meets project board needs. Defines issue/change control, change authority, change budget, configuration management. NEW standalone approach in 7th ed."],
+  ["IP","Agree management approaches – Commercial","Commercial Management Approach ★ NEW","Create","—","A","C","C","R","C","C","I","NEW in 7th edition. PA consulted. Defines supplier relationships, contracts, procurement strategy, commercial risks, supplier performance management."],
+  ["IP","Agree management approaches – Sustainability","Sustainability Management Approach ★ NEW","Create","—","A","C","C","R","C","C","I","NEW in 7th edition. PA consulted. Defines ESG factor management, sustainability objectives, tracking throughout the project lifecycle."],
+  ["IP","Agree management approaches – Digital & Data","Digital & Data Management Approach ★ NEW","Create","—","A","C","C","R","C","C","I","NEW in 7th edition. PA consulted. Defines digital tools, data governance, data security, and technology standards for the project."],
+  ["IP","Establish project controls","Issue, Risk, Quality, Lessons, Product Registers + Daily Log","Create","—","A","C","C","R","C","C","I","PA consulted to check proposed controls are consistent with corporate/programme needs. All registers/logs set up here. Product Register (NEW 7th ed term) tracks all planned products."],
+  ["IP","Prepare the project plan","Project Plan","Create","—","A","C","C","R","C","C","C","PA consulted to check project plan meets project board needs. Baseline plan using product-based planning: PBS → Product Descriptions → Product Flow Diagram → Activity network → Schedule. PS=C (not I)."],
+  ["IP","Prepare the full business case","Business Case; Benefits Management Approach","Create","—","A","C","C","R","C","C","I","PA consulted to check BC meets project board needs. EXAM TRAP: Senior User is accountable for benefits. Benefits Mgmt Approach defines HOW benefits will be measured post-project."],
+  ["IP","Assemble the PID","Project Initiation Documentation (PID)","Assemble","—","C","C","C","A","C","C","R","PM is Accountable, PS is Responsible for assembling. PA consulted to check assembled PID meets project board needs. Business layer not in IP RACI table. EXAM TRAP: Not a single document."],
+  ["IP","Request project authorization","— (request/notification)","Trigger","—","A","C","C","R","I","C","I","Formal request from PM. Triggers DP 'Authorize the project'. TM informed (not consulted). PS informed."],
+  ["CS","Authorize a work package","Work Package Description","Create/Issue","—","A","—","—","R","C","C","C","PM issues Work Package to TM. PA consulted (supplier PA confirms team plan is viable and in accordance with project standards). KEY CS control document."],
+  ["CS","Evaluate work package status","Checkpoint Reports (received)","Review","—","A","—","—","R","C","C","C","PM uses Checkpoint Reports from TMs to monitor progress. PA may be consulted on whether extra reviewers are required for products in the work package."],
+  ["CS","Receive completed work package","Completed Work Package notification","Accept","—","A","—","—","A","R","C","I","PM is Accountable for acceptance. TM is Responsible for notifying. PA consulted (confirms quality activities completed satisfactorily). PS informed."],
+  ["CS","Evaluate stage status","Highlight Report","Create/Issue","—","A","C","C","R","—","C","C","PM compiles Highlight Report for project board. PA consulted. PS consulted (helps compile). SU and SS consulted. TM not involved at this level."],
+  ["CS","Capture issues and risks","Issue Register; Risk Register","Update","—","A","—","—","R¹","R²","C","C","PM responsible at stage level (R¹), TM at team level (R²). PA consulted. PS=C (maintains registers). EXAM TRAP: PS is C not R(maint) per manual."],
+  ["CS","Take corrective action","— (may update Daily Log/registers)","Action","—","A","C","C","A¹/R³","R⁴","I","—","PM accountable for TM corrective actions (A¹), TM responsible for own actions (R³/R⁴). PA=I (informed of actions taken). PS not involved. SU and SS consulted."],
+  ["CS","Escalate issues and risks","Exception Report","Create/Issue","—","A","C","C","R","I","I","—","EXAM TRAP: Only when tolerances FORECAST to be exceeded. PA=I (informed, not consulted at this stage). TM=I. SU and SS consulted. PS not involved."],
+  ["CS","Report highlights","Highlight Report","Create/Issue","—","A","C","C","R","—","C","C","Time-driven reporting to project board. PA=C. PS=C (supports compilation). Frequency defined in Communications Management Approach. TM not involved in this activity."],
+  ["MP","Accept a work package","Accepted Work Package","Accept","—","—","—","—","A","R","—","I","PM accountable, TM responsible. PA not involved at acceptance stage. PS=I (informed). TM creates team plan and agrees tolerances with PM."],
+  ["MP","Execute a work package","Specialist products; Team Plan","Execute","—","—","—","—","A","R","C","C","PA=C (supplier assurance may confirm team plan is viable). PS=C. Specialist work by team. TM manages team plan, quality, risk responses. Team health & wellbeing monitored (7th ed)."],
+  ["MP","Evaluate a work package","Checkpoint Reports","Create/Issue","—","—","—","—","A","R","C","C","PA=C (may be asked whether extra reviewers required for products). PS=C. TM reports progress via Checkpoint Reports at frequency agreed in Work Package."],
+  ["MP","Notify work package completion","Work Package completion notification","Notify","—","—","—","—","A","R","C","I","TM notifies PM all products complete and quality-approved. PA=C. PS=I. Triggers CS 'Receive completed work package'. Formal handoff point."],
+  ["SB","Prepare the next stage plan","Next Stage Plan","Create","—","A","C","C","R","C","C","C","PA=C throughout all SB activities. PA checks next stage plan meets project board needs before submission. Detailed plan using product-based planning. Approved at DP."],
+  ["SB","Prepare the exception plan (if required)","Exception Plan","Create","—","A","C","C","R","C","C","C","PA=C. Created ONLY when stage/project tolerance is forecast to be exceeded. PA checks exception plan meets project board needs. Replaces remainder of current Stage Plan."],
+  ["SB","Update the project plan","Project Plan (updated)","Update","—","A","C","C","R","C","C","C","PA=C. Updated at every stage boundary to reflect actuals and revised forecasts. PA checks updated plan remains consistent with project board needs."],
+  ["SB","Update the business case","Business Case (updated)","Update","—","A","C","C","R","C","C","C","PA=C. EXAM TRAP: Updated at every stage boundary. PA checks BC meets project board needs. Confirms continued viability including costs, benefits, risks, sustainability."],
+  ["SB","Evaluate the stage","End Stage Report","Create","—","A","C","C","R","C","C","C","PA=C. PA may be instructed by project board to inspect End Stage Report as part of DP 'Authorize a stage or exception plan'. Reviewed by project board – NOT approved."],
+  ["SB","Request the next stage","— (request/notification)","Trigger","—","A","C","C","R","I","C","I","PA=C. TM=I, PS=I. Formal request from PM. Triggers DP 'Authorize a stage or exception plan'."],
+  ["CP","Prepare planned closure","End Project Report","Create","—","A","C","C","R","C","C","C","PA=C throughout all CP activities. PA may be instructed to inspect End Project Report before board authorises closure. Reviews overall performance vs PID baseline."],
+  ["CP","Prepare premature closure ★ NEW","End Project Report (premature)","Create","—","A","C","C","R","C","C","C","PA=C. NEW distinct activity in 7th edition. PA checks report meets project board needs. Created when project stopped before completion. Covers partial products, outstanding work, lessons."],
+  ["CP","Confirm project acceptance","Product handover/acceptance confirmation","Handover","—","A","C","C","R","I","I","I","Senior User (under Exec A) accepts products on behalf of user community. PA=I (informed). TM=I, PS=I. Can occur earlier (at stage boundaries) for ready products."],
+  ["CP","Evaluate the project","Lessons Report","Create","—","A","C","C","R","C","C","C","PA=C. Consolidates lessons from Lessons Log. Sent to corporate/programme for organisational learning. NOT the same as End Project Report."],
+  ["CP","Request project closure","— (request/notification)","Trigger","I","A","C","C","R","I","C","I","Biz=I, PA=C, TM=I, PS=I. Formal request from PM. Triggers DP 'Authorize project closure'."],
 ];
 
 const MP_DATA = [
@@ -763,7 +787,256 @@ EXAM_DATA.forEach(e => {
   </div>`;
 });
 
-// ── NAV ACTIVE STATE ──────────────────────────────────────────────────────────
+// ── PROJECT ASSURANCE DETAIL ──────────────────────────────────────────────
+
+const PA_DATA = {
+  definition: "Project Assurance is the project board's own responsibility to assure itself that the project is being conducted correctly. It is independent of the project manager but not of the project. It CANNOT be delegated to the project manager, team manager, team members, or project support.",
+  three_types: [
+    { label: "Business Assurance", owner: "Project Executive", color: "#1565C0", bg: "#EBF4FD", responsibilities: ["Viability of the Business Case throughout the project", "Alignment with corporate/programme strategy", "Value for money and avoidance of unnecessary expenditure", "Integrity of the Business Case against external developments", "Checking investment appraisal is honest and realistic"] },
+    { label: "User Assurance", owner: "Senior User", color: "#2E7D32", bg: "#E8F0E8", responsibilities: ["User needs and expectations are being met", "Impact of potential changes on users is assessed", "Product quality is acceptable to users", "User resources are available as planned", "Acceptance criteria are reasonable and being met"] },
+    { label: "Supplier Assurance", owner: "Senior Supplier", color: "#E65100", bg: "#FFF8E1", responsibilities: ["Technical integrity of products being created", "Supplier resources and specialists are available", "Quality standards are being maintained", "Specialist products are fit for purpose", "Commercial and contractual obligations are being met"] },
+  ],
+  key_rules: [
+    { rule: "Cannot be delegated to PM", detail: "Project assurance cannot be assigned to the project manager, team manager, project team members, or project support — this would compromise independence." },
+    { rule: "Board remains accountable", detail: "Even when assurance tasks are delegated to others (e.g. a programme office, external reviewer), the respective project board member remains accountable for assurance in their area." },
+    { rule: "Independent of PM, not the project", detail: "PA is independent of the project manager's day-to-day management but remains part of the project ecosystem — it is not quality assurance (which is independent of the project itself)." },
+    { rule: "Separate from Project Support", detail: "Project support must be kept separate from project assurance roles to maintain the independence of assurance. They can coexist but must not be performed by the same person." },
+    { rule: "Can be performed by board member directly", detail: "Depending on knowledge, skills, and capacity, assurance tasks may be undertaken by the board member themselves, appointed from the wider business, or selected from an external party." },
+  ],
+  process_involvement: [
+    { process: "SU", involvement: "PA roles may be appointed here. If appointed, they are consulted (C) on project approach and informed (I) of the initiation stage plan." },
+    { process: "DP", involvement: "PA may be instructed by the project board to review and assess products at each decision point — e.g. inspect the initiation stage plan (Authorize initiation), PID (Authorize the project), End Stage Report and Next Stage Plan (Authorize a stage), End Project Report (Authorize closure). Board delegates reviewing but retains accountability." },
+    { process: "IP", involvement: "PA is consulted (C) on ALL IP activities — checking each management approach and the assembled PID meets the project board's and corporate/programme needs." },
+    { process: "CS", involvement: "PA consulted on work package authorisation (confirming team plans are viable), quality reviewer selection, and progress reporting. Informed of corrective actions and escalations. PA reviews quality activities as part of progress monitoring." },
+    { process: "MP", involvement: "PA consulted on execution and evaluation of work packages — particularly supplier assurance confirming team plans are in accordance with project standards. PA may advise on whether additional reviewers are needed for products." },
+    { process: "SB", involvement: "PA consulted (C) on all SB activities — checks next stage plan, exception plan, updated business case, and end stage report meet project board needs before submission for approval." },
+    { process: "CP", involvement: "PA consulted (C) on all CP activities. May be instructed to inspect the End Project Report. PA=I for product acceptance confirmation." },
+  ]
+};
+
+const paDiv = document.getElementById('pa-content');
+
+// Three types cards
+paDiv.innerHTML += `<div style="background:#fff;border-radius:6px;box-shadow:var(--shadow);padding:20px 24px;margin-bottom:20px">
+  <div style="font-size:13px;line-height:1.7;color:#333;margin-bottom:4px"><strong>Definition:</strong> ${PA_DATA.definition}</div>
+</div>`;
+
+paDiv.innerHTML += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:24px">
+  ${PA_DATA.three_types.map(t => `
+  <div style="background:${t.bg};border-radius:6px;box-shadow:var(--shadow);overflow:hidden">
+    <div style="background:${t.color};padding:12px 16px">
+      <div style="font-weight:700;font-size:13px;color:#fff">${t.label}</div>
+      <div style="font-size:11px;color:rgba(255,255,255,.8);margin-top:2px">Delegated from: ${t.owner}</div>
+    </div>
+    <div style="padding:12px 16px">
+      <ul style="margin:0;padding-left:16px;font-size:12.5px;color:#333;line-height:1.7">
+        ${t.responsibilities.map(r => `<li>${r}</li>`).join('')}
+      </ul>
+    </div>
+  </div>`).join('')}
+</div>`;
+
+// Key rules table
+paDiv.innerHTML += `<div style="margin-bottom:24px">
+  <div style="font-weight:700;font-size:13px;color:var(--navy);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px;font-size:11px">Key Rules</div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th class="left" style="width:220px">Rule</th><th class="left">Detail</th></tr></thead>
+    <tbody>
+      ${PA_DATA.key_rules.map((r,i) => `<tr style="background:${i%2===0?'#F7FAFF':'#fff'}">
+        <td><strong style="color:var(--navy);font-size:12.5px">${r.rule}</strong></td>
+        <td style="font-size:12.5px">${r.detail}</td>
+      </tr>`).join('')}
+    </tbody>
+  </table></div>
+</div>`;
+
+// Process involvement table
+paDiv.innerHTML += `<div>
+  <div style="font-weight:700;font-size:11px;color:var(--navy);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">PA Involvement by Process</div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th style="width:80px">Process</th><th class="left">Project Assurance Involvement</th></tr></thead>
+    <tbody>
+      ${PA_DATA.process_involvement.map(p => `<tr class="bg-${p.process}">
+        <td class="center"><span class="proc-code proc-${p.process}">${p.process}</span></td>
+        <td style="font-size:12.5px">${p.involvement}</td>
+      </tr>`).join('')}
+    </tbody>
+  </table></div>
+</div>`;
+
+// ── REGISTERS & LOGS ──────────────────────────────────────────────────────
+
+const REGISTERS = [
+  {
+    name: "Risk Register",
+    purpose: "Maintains a record of all identified threats and opportunities relating to the project, including their status and history.",
+    created: "IP (Establish project controls)",
+    maintained: "CS, MP, SB, CP",
+    owner: "Project Manager (PM responsible; Project Support maintains)",
+    fields: [
+      { field: "Risk Identifier", desc: "Unique reference for the risk (e.g. R001, R002)" },
+      { field: "Risk Description", desc: "Summary of the cause, event, and effect of the risk" },
+      { field: "Probability", desc: "Estimate of how likely the risk event is to occur" },
+      { field: "Impact", desc: "Estimate of the effect on project objectives if the risk occurs" },
+      { field: "Proximity", desc: "Estimate of how soon the risk might occur" },
+      { field: "Velocity", desc: "How quickly the risk would have an impact on objectives should it occur" },
+      { field: "Risk Responses", desc: "Chosen actions to counter the risk (avoid, reduce, fallback, transfer, accept, share, exploit, enhance)" },
+      { field: "Planned Residual Probability & Impact", desc: "Probability and impact assuming risk responses are effective" },
+      { field: "Risk Owner", desc: "Person responsible for managing the risk" },
+      { field: "Risk Action Owner(s)", desc: "Person(s) responsible for implementing risk responses" },
+      { field: "Relevant Dates", desc: "Date logged, date last reviewed, action due dates" },
+      { field: "Records", desc: "Links to associated documents" },
+    ],
+    sample: [
+      ["R001", "Key supplier goes into administration mid-project", "Medium", "High", "Within 3 months", "Fast", "Identify alternative suppliers now (reduce)", "Low / Medium", "Senior Supplier", "PM", "01-Apr-26", "Supplier contract, procurement log"],
+      ["R002", "Stakeholder resistance to new system", "High", "Medium", "Ongoing", "Medium", "Enhanced comms plan; early user involvement (reduce)", "Low / Low", "Senior User", "Comms Lead", "15-Mar-26", "Comms Management Approach"],
+    ],
+    sampleHeaders: ["ID", "Description", "Probability", "Impact", "Proximity", "Velocity", "Response", "Residual P/I", "Risk Owner", "Action Owner", "Date Logged", "Records"],
+    color: "#1565C0", bg: "#EBF4FD"
+  },
+  {
+    name: "Issue Register",
+    purpose: "Logs all issue reports raised during the project lifecycle, their current status, and date of closure. Captures problems/concerns, external events, business opportunities, requests for change, and off-specifications.",
+    created: "IP (Establish project controls)",
+    maintained: "CS, MP, SB, CP",
+    owner: "Project Manager (Project Support maintains)",
+    fields: [
+      { field: "Issue Identifier", desc: "Unique reference for the issue (e.g. I001, I002)" },
+      { field: "Issue Description", desc: "Summary of the issue" },
+      { field: "Issue Type", desc: "Problem/concern, external event, business opportunity, request for change, or off-specification" },
+      { field: "Grading", desc: "Rating of priority and severity" },
+      { field: "Issue Owner", desc: "Person responsible for the issue" },
+      { field: "Status", desc: "Current status: logged, reviewed, actioned, escalated, or resolved" },
+      { field: "Relevant Dates", desc: "Date raised, date last reviewed, action due dates, date resolved" },
+      { field: "Records", desc: "Links to associated documents and their location" },
+    ],
+    sample: [
+      ["I001", "Requirement to integrate with legacy HR system not in original scope", "Request for Change", "High / High", "PM", "Actioned – approved by Change Authority", "20-Mar-26 / 28-Mar-26 / — / 28-Mar-26", "Change request form CR-007"],
+      ["I002", "Delivery of server hardware delayed by 2 weeks", "External Event", "Medium / High", "Senior Supplier", "Escalated – Exception Report raised", "22-Mar-26 / 25-Mar-26 / 01-Apr-26 / —", "Supplier correspondence, Exception Report ER-001"],
+    ],
+    sampleHeaders: ["ID", "Description", "Type", "Grading (Priority/Severity)", "Owner", "Status", "Dates (Raised/Reviewed/Due/Resolved)", "Records"],
+    color: "#880E4F", bg: "#FCE8F0"
+  },
+  {
+    name: "Quality Register",
+    purpose: "Summarises all quality management activities that are planned or have occurred. Used by the PM and Project Assurance as part of reviewing progress. Provides key audit information comparing planned vs actual quality activities.",
+    created: "IP (Establish project controls)",
+    maintained: "CS, MP, SB, CP",
+    owner: "Project Manager (Project Support maintains)",
+    fields: [
+      { field: "Quality Identifier", desc: "Unique reference for the quality activity (e.g. Q001)" },
+      { field: "Product Identifier", desc: "Identifier of the product subject to the quality activity" },
+      { field: "Quality Method", desc: "The quality method involved (e.g. inspection, test, walkthrough, review)" },
+      { field: "Dates", desc: "Planned and actual dates of the quality activity" },
+      { field: "Responsibilities", desc: "Producer, Reviewer, and Approver for the quality activity" },
+      { field: "Result", desc: "Whether the product passed or failed; response if it failed" },
+      { field: "Records", desc: "Links to documents associated with the activity" },
+    ],
+    sample: [
+      ["Q001", "P-109 Parking Plan", "Inspection", "Target: 15-Apr-26 / Actual: 15-Apr-26", "Producer: T Jones / Reviewer: A Doe / Approver: B Jones", "Pass", "Inspection checklist QC-109"],
+      ["Q002", "P-112 Water Pump Design", "Test", "Target: 20-Apr-26 / Actual: 22-Apr-26", "Producer: T Jones / Reviewer: A Doe / Approver: B Jones", "Fail – retest required", "Test report TR-112, defect log DL-003"],
+    ],
+    sampleHeaders: ["ID", "Product ID", "Quality Method", "Dates (Target/Actual)", "Responsibilities (Producer/Reviewer/Approver)", "Result", "Records"],
+    color: "#6A1B9A", bg: "#F3E5F5"
+  },
+  {
+    name: "Lessons Log",
+    purpose: "Repository to record lessons that apply to this project or future projects. Sources include lessons from other projects (captured at SU) and lessons arising within the current project. Input to the Lessons Report at CP.",
+    created: "SU (Assess previous lessons) — MANDATORY from day 1",
+    maintained: "CS, SB, CP",
+    owner: "Project Manager",
+    fields: [
+      { field: "Lesson Identifier", desc: "Unique reference for the lesson (e.g. L001)" },
+      { field: "Lesson Description", desc: "Summary of the lesson, effect (positive/negative financial impact), known cause/trigger, early warning indicators, whether previously identified as a risk, and recommendations" },
+      { field: "Lesson Type", desc: "Team lesson, project lesson, or business layer lesson" },
+      { field: "Lesson Owner", desc: "Person responsible for actioning the learning (could be team, project, or business)" },
+      { field: "Grading", desc: "Rating of priority and severity" },
+      { field: "Status", desc: "Logged, reviewed, learning actioned (by project), or learning actioned (by business)" },
+      { field: "Relevant Dates", desc: "Date raised, date last reviewed, action due dates, date resolved" },
+      { field: "Records", desc: "Links to associated documents and their location" },
+    ],
+    sample: [
+      ["L001", "Insufficient supplier onboarding time caused 2-week delay. Early warning: supplier response times slow during procurement. Recommendation: allow 4 weeks minimum for supplier onboarding in future projects.", "Project lesson", "PM", "High / High", "Learning actioned (by project)", "10-Mar-26 / 20-Mar-26 / 01-Apr-26 / —", "Project plan, supplier correspondence"],
+      ["L002", "Weekly stand-ups significantly improved team communication and reduced issues. Recommendation: adopt as standard practice.", "Team lesson", "Senior User", "Low / High", "Learning actioned (by business)", "01-Feb-26 / 15-Mar-26 / — / 15-Mar-26", "Team retrospective notes"],
+    ],
+    sampleHeaders: ["ID", "Description & Recommendations", "Type", "Owner", "Grading (Priority/Severity)", "Status", "Dates (Raised/Reviewed/Due/Resolved)", "Records"],
+    color: "#004D40", bg: "#DFF5F0"
+  },
+  {
+    name: "Product Register",
+    purpose: "Lists all products required for a plan and the status of those products. Created when a product description is approved by the project board. Used to track progress of all specialist and management products throughout the project. Replaces Configuration Item Records from PRINCE2 6th edition.",
+    created: "IP (Establish project controls)",
+    maintained: "CS, MP, SB, CP",
+    owner: "Project Manager (Project Support maintains)",
+    fields: [
+      { field: "Product Identifier", desc: "Unique identifier for the product (e.g. P-101)" },
+      { field: "Product Title", desc: "Name/description of the product" },
+      { field: "Dates", desc: "Date of product description approval and date of product acceptance" },
+      { field: "Status", desc: "Current status of the product (e.g. not started, in development, quality review, accepted) and current version number" },
+      { field: "References", desc: "Links to the associated product description" },
+    ],
+    sample: [
+      ["P-101", "Project Initiation Documentation", "PD approved: 01-Mar-26 / Accepted: 05-Mar-26", "Accepted – v1.0", "PD-101, IP Stage file"],
+      ["P-109", "Parking Plan", "PD approved: 10-Mar-26 / Accepted: 16-Apr-26", "Accepted – v2.1", "PD-109, Quality register Q001"],
+      ["P-112", "Water Pump Design", "PD approved: 10-Mar-26 / Accepted: —", "In development – v0.3", "PD-112, Quality register Q002"],
+    ],
+    sampleHeaders: ["Product ID", "Product Title", "Dates (PD Approved / Accepted)", "Status & Version", "References"],
+    color: "#BF360C", bg: "#FBE9E6"
+  },
+  {
+    name: "Daily Log",
+    purpose: "Records informal issues, required actions, or significant events not captured by other PRINCE2 management products. Acts as the project diary for the PM. Can also be used as a temporary repository for issues and risks during SU before other registers are set up. Team managers may maintain their own daily log for work packages.",
+    created: "SU (created alongside Lessons Log before other registers exist)",
+    maintained: "Throughout all processes",
+    owner: "Project Manager (and/or Team Manager for work packages)",
+    fields: [
+      { field: "Log Entry", desc: "Description of the informal issue, action, event, or diary note" },
+      { field: "Date", desc: "Date logged, assessed, or actioned" },
+    ],
+    sample: [
+      ["Conversation with T.Brown (supplier) — confirmed hardware shipment delayed due to port strikes. Monitoring situation. Not yet at threshold to raise formal issue.", "22-Mar-26"],
+      ["Reminder: project board member J.Smith on leave 28 Mar – 4 Apr. Ensure Highlight Report sent before 27 Mar.", "20-Mar-26"],
+      ["R003 (potential risk): Upcoming regulatory change may affect data retention requirements. Flagged by Legal. To be assessed and added to Risk Register if confirmed.", "25-Mar-26"],
+    ],
+    sampleHeaders: ["Log Entry", "Date"],
+    color: "#2C4A80", bg: "#EBF4FD"
+  },
+];
+
+const regDiv = document.getElementById('registers-content');
+
+REGISTERS.forEach(reg => {
+  regDiv.innerHTML += `
+  <div style="margin-bottom:40px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <div style="background:${reg.color};color:#fff;font-weight:700;font-size:13px;padding:6px 16px;border-radius:4px">${reg.name}</div>
+      <div style="font-size:12px;color:#555">Created: <strong>${reg.created}</strong> &nbsp;|&nbsp; Maintained: <strong>${reg.maintained}</strong> &nbsp;|&nbsp; Owner: <strong>${reg.owner}</strong></div>
+    </div>
+    <div style="background:${reg.bg};border-radius:6px;padding:12px 16px;font-size:12.5px;color:#333;margin-bottom:12px;line-height:1.6">${reg.purpose}</div>
+    
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+      <div>
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Required Fields</div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th class="left" style="width:160px">Field</th><th class="left">Description</th></tr></thead>
+          <tbody>${reg.fields.map((f,i) => `<tr style="background:${i%2===0?reg.bg:'#fff'}">
+            <td><strong style="font-size:12px;color:${reg.color}">${f.field}</strong></td>
+            <td style="font-size:12px">${f.desc}</td>
+          </tr>`).join('')}</tbody>
+        </table></div>
+      </div>
+      <div>
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">Sample Entries</div>
+        <div class="tbl-wrap"><table>
+          <thead><tr>${reg.sampleHeaders.map(h => `<th class="left" style="font-size:10px">${h}</th>`).join('')}</tr></thead>
+          <tbody>${reg.sample.map((row,i) => `<tr style="background:${i%2===0?reg.bg:'#fff'}">${row.map(cell => `<td style="font-size:11.5px">${cell}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>`;
+});
+
+// ── NAV ACTIVE STATE ─────────────────────────────────────────────────────────
 const sections = document.querySelectorAll('section[id]');
 const navLinks  = document.querySelectorAll('nav a');
 const observer  = new IntersectionObserver(entries => {
@@ -775,7 +1048,7 @@ const observer  = new IntersectionObserver(entries => {
 }, { rootMargin: '-30% 0px -60% 0px' });
 sections.forEach(s => observer.observe(s));
 
-// ── FADE IN ────────────────────────────────────────────────────────────────────
+// ── FADE IN ───────────────────────────────────────────────────────────────────
 const fadeObs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.08 });
