@@ -1,0 +1,3 @@
+# large generated audio stays out of git; the mp3s are delivered directly
+*.mp3
+*.wav
