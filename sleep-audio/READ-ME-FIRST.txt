@@ -7,8 +7,8 @@ FILES
                                   trust it at night, or change any line you want changed.
 
 WHAT IS IN THE RECORDING
-  About 18 minutes of spoken voice, then about 30 minutes of soundtrack only, fading out
-  slowly at the end. Total about 48 minutes.
+  About 15 minutes of spoken voice, then about 30 minutes of soundtrack only, fading out
+  slowly at the end. Total about 45 minutes.
 
   Under the voice there are two very quiet layers:
     - soft pink noise, filtered low so it sounds like a distant hush, not a hiss
